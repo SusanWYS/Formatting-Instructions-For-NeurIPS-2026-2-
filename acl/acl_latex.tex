@@ -79,7 +79,7 @@ To study implicit causal inference in LMs, we investigate four research question
   \item[\textbf{RQ4}] \textit{Do representations of implicit causality generalize to settings with potential real-world implications?}
 \end{description}
 
-In a recent related study, \citet{pan-kehler-2025-pragmatic} show that LMs infer implicit causality via eliciture and use it during subsequent sentence processing. Our study expands on theirs in several ways. First, our RQ1 extends Pan \& Kehler's behavioral study by testing different syntactic constructions. Furthermore, we study whether implicit causality forms a coherent internal representation (RQ2, RQ3) and examine whether the same representation varies with demographic information in naturalistic social scenarios (RQ4).
+In a recent related study, \citet{pan-kehler-2025-pragmatic} show that LMs infer implicit causality via eliciture and use it during subsequent sentence processing. Our study expands on theirs in several ways. First, our RQ1 extends Pan \& Kehler's behavioral study by testing different syntactic constructions. Furthermore, we study whether implicit causality forms a coherent internal representation (RQ2, RQ3) and examine whether the same representation varies with demographic information in naturalistic social scenarios (RQ4). Figure~\ref{fig:caa-method} summarizes our approach to identifying and evaluating internal causal representations.
 % that is distinct from occasion compatibility and plausibility, and whether this representation generalizes across syntactic constructions (RQ2). We validate that the identified internal directions are causally used by models in RQ3. We separately examine whether the same representation varies with demographic information in naturalistic social scenarios (RQ4). Figure~\ref{fig:caa-method} summarizes the central representation analysis used for RQ2.
 
 Across seven language models tested, we find that implicit causality consistently shapes model behavior and is reflected in internal representations that generalize across linguistic constructions. These representations causally influence downstream sentence processing and vary systematically with demographic descriptions. More broadly, this study reveals how LMs represent causal relationships that are inferred rather than stated,
@@ -105,6 +105,12 @@ Prior work tests for the social biases in LMs in several ways. Association tests
 
 % \section{Experiments}
 % \label{sec:experiments}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/caa_method.pdf}
+  \caption{Overview of our framework for studying implicit causal inference in LMs. Top: Sentences often invite an unstated causal inference (eliciture); we test whether LMs form internal representations of such links. (a) We learn a causal direction $\mathbf{v}_{\mathrm{causal}}$ via Contrastive Activation Addition (CAA) by averaging the final-token hidden-state difference $\mathbf{h}^{\mathrm{crit}} - \mathbf{h}^{\mathrm{ctrl}}$ across matched critical and control \emph{cross-sentence} pairs. (b) We project unseen \emph{within-sentence} pairs onto $\mathbf{v}_{\mathrm{causal}}$ and score a pair as correct if $\mathbf{h}^{\mathrm{crit}}$ projects further than $\mathbf{h}^{\mathrm{ctrl}}$. \textbf{This tests whether an internal causal representation learned across sentences generalizes to optional within-sentence causal inferences.}}
+  \label{fig:caa-method}
+\end{figure}
 
 \section{RQ1: Measuring implicit causal inference through model behaviors}
 \label{sec:behavior}
